@@ -1,16 +1,39 @@
 /**
  * OOPSBannerApp
  *
- * UC6 - Modular banner generation using static helper methods for O, P, S.
+ * UC7 - Encapsulate character banner patterns inside CharacterPattern class.
+ * This allows scalable, reusable, and organized pattern management.
  *
  * @author YourName
- * @version 6.0
+ * @version 7.0
  */
 public class OOPSBannerApp {
 
-    // Static method to get letter O's banner line for a given row
-    private static String getO(int row) {
-        String[] o = {
+    // Inner static class to represent character and its banner pattern
+    static class CharacterPattern {
+        private final char character;
+        private final String[] pattern;
+
+        public CharacterPattern(char character, String[] pattern) {
+            this.character = character;
+            this.pattern = pattern;
+        }
+
+        public char getCharacter() {
+            return character;
+        }
+
+        public String getLine(int row) {
+            if (row < 0 || row >= pattern.length) {
+                throw new IllegalArgumentException("Row out of range");
+            }
+            return pattern[row];
+        }
+    }
+
+    // Static map of character patterns for quick lookup
+    private static final CharacterPattern[] patterns = {
+        new CharacterPattern('O', new String[] {
             " ***** ",
             "*     *",
             "*     *",
@@ -18,13 +41,8 @@ public class OOPSBannerApp {
             "*     *",
             "*     *",
             " ***** "
-        };
-        return o[row];
-    }
-
-    // Static method to get letter P's banner line for a given row
-    private static String getP(int row) {
-        String[] p = {
+        }),
+        new CharacterPattern('P', new String[] {
             "****** ",
             "*     *",
             "*     *",
@@ -32,13 +50,8 @@ public class OOPSBannerApp {
             "*      ",
             "*      ",
             "*      "
-        };
-        return p[row];
-    }
-
-    // Static method to get letter S's banner line for a given row
-    private static String getS(int row) {
-        String[] s = {
+        }),
+        new CharacterPattern('S', new String[] {
             " ***** ",
             "*     *",
             "*      ",
@@ -46,22 +59,34 @@ public class OOPSBannerApp {
             "      *",
             "*     *",
             " ***** "
-        };
-        return s[row];
+        }),
+    };
+
+    // Retrieve CharacterPattern by character
+    private static CharacterPattern getPattern(char c) {
+        for (CharacterPattern cp : patterns) {
+            if (cp.getCharacter() == c) {
+                return cp;
+            }
+        }
+        throw new IllegalArgumentException("Pattern for character " + c + " not found");
     }
 
     public static void main(String[] args) {
-
+        String word = "OOPS";
         final int ROWS = 7;
+
         for (int i = 0; i < ROWS; i++) {
-            // For each row, join the letters with two spaces between
-            String line = String.join("  ",
-                    getO(i),
-                    getO(i),
-                    getP(i),
-                    getS(i)
-            );
-            System.out.println(line);
+            StringBuilder lineBuilder = new StringBuilder();
+
+            for (int j = 0; j < word.length(); j++) {
+                CharacterPattern cp = getPattern(word.charAt(j));
+                lineBuilder.append(cp.getLine(i));
+                if (j < word.length() - 1) {
+                    lineBuilder.append("  ");  // spacing between letters
+                }
+            }
+            System.out.println(lineBuilder.toString());
         }
     }
 }
