@@ -1,70 +1,71 @@
 /**
  * OOPSBannerApp
  *
- * UC3 - Displays "OOPS" banner using String.join()
- * without using '+' operator.
+ * UC4 - Uses String array and loop to print "OOPS" banner.
  *
  * @author YourName
- * @version 3.0
+ * @version 4.0
  */
 public class OOPSBannerApp {
 
     public static void main(String[] args) {
 
-        // Row 1
-        System.out.println(String.join("  ",
-                " ***** ",   // O
-                " ***** ",   // O
-                " ******",   // P
-                " ***** "    // S
-        ));
+        // Create banner using String array
+        String[] banner = {
 
-        // Row 2
-        System.out.println(String.join("  ",
-                "*     *",
-                "*     *",
-                "*     *",
-                "*     *"
-        ));
+                String.join("  ",
+                        " ***** ",
+                        " ***** ",
+                        " ******",
+                        " ***** "
+                ),
 
-        // Row 3
-        System.out.println(String.join("  ",
-                "*     *",
-                "*     *",
-                "****** ",
-                "*      "
-        ));
+                String.join("  ",
+                        "*     *",
+                        "*     *",
+                        "*     *",
+                        "*     *"
+                ),
 
-        // Row 4
-        System.out.println(String.join("  ",
-                "*     *",
-                "*     *",
-                "*      ",
-                " ***** "
-        ));
+                String.join("  ",
+                        "*     *",
+                        "*     *",
+                        "****** ",
+                        "*      "
+                ),
 
-        // Row 5
-        System.out.println(String.join("  ",
-                "*     *",
-                "*     *",
-                "*      ",
-                "      *"
-        ));
+                String.join("  ",
+                        "*     *",
+                        "*     *",
+                        "*      ",
+                        " ***** "
+                ),
 
-        // Row 6
-        System.out.println(String.join("  ",
-                "*     *",
-                "*     *",
-                "*      ",
-                "*     *"
-        ));
+                String.join("  ",
+                        "*     *",
+                        "*     *",
+                        "*      ",
+                        "      *"
+                ),
 
-        // Row 7
-        System.out.println(String.join("  ",
-                " ***** ",
-                " ***** ",
-                "*      ",
-                " ***** "
-        ));
+                String.join("  ",
+                        "*     *",
+                        "*     *",
+                        "*      ",
+                        "*     *"
+                ),
+
+                String.join("  ",
+                        " ***** ",
+                        " ***** ",
+                        "*      ",
+                        " ***** "
+                )
+        };
+
+        // Print using enhanced for-loop
+        for (String line : banner) {
+            System.out.println(line);
+        }
     }
 }
