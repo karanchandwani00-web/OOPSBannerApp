@@ -1,24 +1,70 @@
 /**
  * OOPSBannerApp
  *
- * Displays "OOPS" in large banner format using ASCII characters.
+ * UC3 - Displays "OOPS" banner using String.join()
+ * without using '+' operator.
  *
  * @author YourName
- * @version 2.0
+ * @version 3.0
  */
 public class OOPSBannerApp {
 
-    /**
-     * Main method - Entry point
-     */
     public static void main(String[] args) {
 
-        System.out.println(" *****    *****    *****    ***** ");
-        System.out.println("*     *  *     *  *     *  *     *");
-        System.out.println("*     *  *     *  *     *  *      ");
-        System.out.println("*     *  *     *  *     *   ***** ");
-        System.out.println("*     *  *     *  *     *        *");
-        System.out.println("*     *  *     *  *     *  *     *");
-        System.out.println(" *****    *****    *****    ***** ");
+        // Row 1
+        System.out.println(String.join("  ",
+                " ***** ",   // O
+                " ***** ",   // O
+                " ******",   // P
+                " ***** "    // S
+        ));
+
+        // Row 2
+        System.out.println(String.join("  ",
+                "*     *",
+                "*     *",
+                "*     *",
+                "*     *"
+        ));
+
+        // Row 3
+        System.out.println(String.join("  ",
+                "*     *",
+                "*     *",
+                "****** ",
+                "*      "
+        ));
+
+        // Row 4
+        System.out.println(String.join("  ",
+                "*     *",
+                "*     *",
+                "*      ",
+                " ***** "
+        ));
+
+        // Row 5
+        System.out.println(String.join("  ",
+                "*     *",
+                "*     *",
+                "*      ",
+                "      *"
+        ));
+
+        // Row 6
+        System.out.println(String.join("  ",
+                "*     *",
+                "*     *",
+                "*      ",
+                "*     *"
+        ));
+
+        // Row 7
+        System.out.println(String.join("  ",
+                " ***** ",
+                " ***** ",
+                "*      ",
+                " ***** "
+        ));
     }
 }
