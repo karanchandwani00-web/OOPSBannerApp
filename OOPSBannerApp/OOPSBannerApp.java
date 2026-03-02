@@ -1,26 +1,23 @@
 /**
  * OOPSBannerApp
  *
- * UC7 - Encapsulate character banner patterns inside CharacterPattern class.
- * This allows scalable, reusable, and organized pattern management.
+ * UC8 - Use HashMap for character patterns for efficient lookup and rendering.
  *
  * @author YourName
- * @version 7.0
+ * @version 8.0
  */
+
+import java.util.Map;
+import java.util.HashMap;
+
 public class OOPSBannerApp {
 
-    // Inner static class to represent character and its banner pattern
+    // Inner static class to encapsulate banner pattern for a character
     static class CharacterPattern {
-        private final char character;
         private final String[] pattern;
 
-        public CharacterPattern(char character, String[] pattern) {
-            this.character = character;
+        public CharacterPattern(String[] pattern) {
             this.pattern = pattern;
-        }
-
-        public char getCharacter() {
-            return character;
         }
 
         public String getLine(int row) {
@@ -31,9 +28,12 @@ public class OOPSBannerApp {
         }
     }
 
-    // Static map of character patterns for quick lookup
-    private static final CharacterPattern[] patterns = {
-        new CharacterPattern('O', new String[] {
+    // Static map for character to pattern mapping
+    private static final Map<Character, CharacterPattern> patternMap = new HashMap<>();
+
+    // Static block to initialize the pattern map
+    static {
+        patternMap.put('O', new CharacterPattern(new String[] {
             " ***** ",
             "*     *",
             "*     *",
@@ -41,8 +41,9 @@ public class OOPSBannerApp {
             "*     *",
             "*     *",
             " ***** "
-        }),
-        new CharacterPattern('P', new String[] {
+        }));
+
+        patternMap.put('P', new CharacterPattern(new String[] {
             "****** ",
             "*     *",
             "*     *",
@@ -50,8 +51,9 @@ public class OOPSBannerApp {
             "*      ",
             "*      ",
             "*      "
-        }),
-        new CharacterPattern('S', new String[] {
+        }));
+
+        patternMap.put('S', new CharacterPattern(new String[] {
             " ***** ",
             "*     *",
             "*      ",
@@ -59,34 +61,32 @@ public class OOPSBannerApp {
             "      *",
             "*     *",
             " ***** "
-        }),
-    };
-
-    // Retrieve CharacterPattern by character
-    private static CharacterPattern getPattern(char c) {
-        for (CharacterPattern cp : patterns) {
-            if (cp.getCharacter() == c) {
-                return cp;
-            }
-        }
-        throw new IllegalArgumentException("Pattern for character " + c + " not found");
+        }));
     }
 
-    public static void main(String[] args) {
-        String word = "OOPS";
+    // Method to render a word banner using the patternMap
+    public static void renderBanner(String word) {
         final int ROWS = 7;
-
-        for (int i = 0; i < ROWS; i++) {
+        for (int row = 0; row < ROWS; row++) {
             StringBuilder lineBuilder = new StringBuilder();
 
-            for (int j = 0; j < word.length(); j++) {
-                CharacterPattern cp = getPattern(word.charAt(j));
-                lineBuilder.append(cp.getLine(i));
-                if (j < word.length() - 1) {
-                    lineBuilder.append("  ");  // spacing between letters
+            for (int i = 0; i < word.length(); i++) {
+                char ch = word.charAt(i);
+                CharacterPattern cp = patternMap.get(ch);
+                if (cp == null) {
+                    throw new IllegalArgumentException("No pattern defined for character: " + ch);
+                }
+                lineBuilder.append(cp.getLine(row));
+                if (i < word.length() - 1) {
+                    lineBuilder.append("  "); // space between letters
                 }
             }
             System.out.println(lineBuilder.toString());
         }
+    }
+
+    public static void main(String[] args) {
+        String word = "OOPS";
+        renderBanner(word);
     }
 }
